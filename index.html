@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Revisão Anatomia Clínica - Sistemas</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f3f4f6;
+        }
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.5s;
+        }
+        .tab-content.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        details > summary {
+            list-style: none;
+        }
+        details > summary::-webkit-details-marker {
+            display: none;
+        }
+        .pathology-box {
+            background-color: #fee2e2;
+            border-left: 4px solid #ef4444;
+            padding: 1rem;
+            margin-top: 1rem;
+            border-radius: 0.25rem;
+        }
+        .anatomy-box {
+            background-color: #e0f2fe;
+            border-left: 4px solid #0ea5e9;
+            padding: 1rem;
+            margin-top: 1rem;
+            border-radius: 0.25rem;
+        }
+    </style>
+</head>
+<body class="text-gray-800">
+
+    <!-- Header Fixo -->
+    <header class="bg-slate-800 text-white shadow-lg sticky top-0 z-50">
+        <div class="max-w-5xl mx-auto px-4 py-4">
+            <h1 class="text-2xl font-bold text-center mb-4"><i class="fa-solid fa-user-doctor mr-2"></i>Revisão de Anatomia Clínica</h1>
+            
+            <!-- Navegação por Botões -->
+            <nav class="flex flex-wrap justify-center gap-2">
+                <button onclick="openTab('endocrino')" class="tab-btn px-4 py-2 rounded-lg bg-slate-700 hover:bg-blue-600 transition-colors font-semibold text-sm md:text-base border border-slate-600 focus:ring-2 ring-blue-400" id="btn-endocrino">
+                    <i class="fa-solid fa-dna mr-2"></i>S. Endócrino
+                </button>
+                <button onclick="openTab('excretor')" class="tab-btn px-4 py-2 rounded-lg bg-slate-700 hover:bg-blue-600 transition-colors font-semibold text-sm md:text-base border border-slate-600 focus:ring-2 ring-blue-400" id="btn-excretor">
+                    <i class="fa-solid fa-flask mr-2"></i>S. Excretor
+                </button>
+                <button onclick="openTab('rep-fem')" class="tab-btn px-4 py-2 rounded-lg bg-slate-700 hover:bg-pink-600 transition-colors font-semibold text-sm md:text-base border border-slate-600 focus:ring-2 ring-pink-400" id="btn-rep-fem">
+                    <i class="fa-solid fa-venus mr-2"></i>Reprodutor Fem.
+                </button>
+                <button onclick="openTab('rep-masc')" class="tab-btn px-4 py-2 rounded-lg bg-slate-700 hover:bg-blue-600 transition-colors font-semibold text-sm md:text-base border border-slate-600 focus:ring-2 ring-blue-400" id="btn-rep-masc">
+                    <i class="fa-solid fa-mars mr-2"></i>Reprodutor Masc.
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Conteúdo Principal -->
+    <main class="max-w-4xl mx-auto p-4 mb-20">
+
+        <!-- 1. SISTEMA ENDÓCRINO -->
+        <div id="endocrino" class="tab-content active">
+            <div class="bg-white rounded-xl shadow-md p-6 mb-6 border-t-4 border-blue-500">
+                <h2 class="text-3xl font-bold text-gray-800 mb-2">Sistema Endócrino</h2>
+                <p class="text-gray-600 mb-4">Controle metabólico, homeostase, crescimento e reprodução através de mensageiros químicos (hormônios).</p>
+
+                <!-- Hipotálamo e Hipófise -->
+                <details class="group mb-4">
+                    <summary class="flex justify-between items-center font-medium cursor-pointer list-none bg-gray-100 p-4 rounded-lg hover:bg-gray-200 transition-colors">
+                        <span class="text-lg font-bold text-blue-800">Hipotálamo e Hipófise (Eixo Central)</span>
+                        <span class="transition group-open:rotate-180"><i class="fa-solid fa-chevron-down"></i></span>
+                    </summary>
+                    <div class="text-gray-700 mt-4 px-2">
+                        <div class="anatomy-box">
+                            <strong>Anatomia:</strong> A hipófise localiza-se na sela túrcica do osso esfenoide, conectada ao hipotálamo pelo infundíbulo. Relação íntima com o quiasma óptico (tumores podem causar hemianopsia).
+                        </div>
+                        <ul class="list-disc list-inside mt-2 space-y-2">
+                            <li><strong>Adenoipófise (Lobo Anterior):</strong> Produz GH (Crescimento), Prolactina, ACTH (Adrenocorticotrófico), TSH (Tireotrófico), FSH e LH (Gonadotróficos).</li>
+                            <li><strong>Neuroipófise (Lobo Posterior):</strong> Armazena e libera Ocitocina (contração uterina/ejeção do leite) e ADH (Vasopressina - reabsorção de água).</li>
+                        </ul>
+                        
+                        <div class="pathology-box">
+                            <h4 class="font-bold text-red-800"><i class="fa-solid fa-triangle-exclamation mr-2"></i>Correlações Clínicas</h4>
+                            <ul class="list-disc list-inside mt-1">
+                                <li><strong>Nanismo:</strong> Deficiência de GH na infância.</li>
+                                <li><strong>Gigantismo:</strong> Excesso de GH na infância (antes do fechamento das epífises).</li>
+                                <li><strong>Acromegalia:</strong> Excesso de GH no adulto (crescimento de extremidades, prognatismo, macroglossia).</li>
+                                <li><strong>Hipopituitarismo:</strong> Pode ser causado por adenomas, Síndrome de Sheehan (infarto pós-parto), traumas. Sintomas: palidez, amenorreia, perda de pelos, astenia.</li>
+                                <li><strong>Diabetes Insipidus:</strong> Deficiência de ADH, levando a poliúria e polidipsia intensa.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </details>
+
+                <!-- Tireoide e Paratireoides -->
+                <details class="group mb-4">
+                    <summary class="flex justify-between items-center font-medium cursor-pointer list-none bg-gray-100 p-4 rounded-lg hover:bg-gray-200 transition-colors">
+                        <span class="text-lg font-bold text-blue-800">Tireoide e Paratireoides</span>
+                        <span class="transition group-open:rotate-180"><i class="fa-solid fa-chevron-down"></i></span>
+                    </summary>
+                    <div class="text-gray-700 mt-4 px-2">
+                        <div class="anatomy-box">
+                            <strong>Anatomia:</strong> Formato de "H" ou borboleta, anterior à traqueia (C5-T1). Vascularização intensa pelas artérias tireóideas superiores (ramo da carótida externa) e inferiores (ramo do tronco tireocervical). Nervo laríngeo recorrente passa logo atrás (risco cirúrgico).
+                        </div>
+                        <p class="mt-2"><strong>Hormônios:</strong> T3 e T4 (metabolismo basal) e Calcitonina (reduz cálcio sérico).</p>
+                        <p class="mt-1"><strong>Paratireoides:</strong> Geralmente 4 glândulas posteriores à tireoide. Produzem PTH (aumenta cálcio sérico retirando dos ossos).</p>
+
+                        <div class="pathology-box">
+                            <h4 class="font-bold text-red-800">Patologias da Tireoide</h4>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-2">
+                                <div>
+                                    <strong>Hipertireoidismo (ex: Doença de Graves):</strong>
+                                    <ul class="text-sm list-disc list-inside">
+                                        <li>Taquicardia, perda de peso.</li>
+                                        <li>Exoftalmia (olhos saltados).</li>
+                                        <li>Pele quente/úmida, tremores.</li>
+                                        <li>Bócio.</li>
+                                    </ul>
+                                </div>
+                                <div>
+                                    <strong>Hipotireoidismo (ex: Tireoidite de Hashimoto):</strong>
+                                    <ul class="text-sm list-disc list-inside">
+                                        <li>Bradicardia, ganho de peso.</li>
+                                        <li>Mixedema (inchaço facial/pretibial).</li>
+                                        <li>Lentidão mental, pele seca.</li>
+                                        <li>Bócio pode estar presente.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </details>
+
+                <!-- Suprarrenais e Pâncreas -->
+                <details class="group mb-4">
+                    <summary class="flex justify-between items-center font-medium cursor-pointer list-none bg-gray-100 p-4 rounded-lg hover:bg-gray-200 transition-colors">
+                        <span class="text-lg font-bold text-blue-800">Suprarrenais e Pâncreas</span>
+                        <span class="transition group-open:rotate-180"><i class="fa-solid fa-chevron-down"></i></span>
+                    </summary>
+                    <div class="text-gray-700 mt-4 px-2">
+                        <h3 class="font-bold text-lg mb-2">Glândulas Suprarrenais (Adrenais)</h3>
+                        <p>Localizadas no polo superior dos rins. Divididas em:</p>
+                        <ul class="list-disc list-inside ml-4 mb-4">
+                            <li><strong>Córtex (Externa):</strong> Produz Cortisol (glicocorticoide), Aldosterona (mineralocorticoide) e Andrógenos. Estimulada pelo ACTH.</li>
+                            <li><strong>Medula (Interna):</strong> Produz Catecolaminas (Adrenalina e Noradrenalina). Resposta de "luta ou fuga".</li>
+                        </ul>
+
+                        <h3 class="font-bold text-lg mb-2">Pâncreas Endócrino</h3>
+                        <p>Glândula mista localizada no retroperitônio. Ilhotas de Langerhans:</p>
+                        <ul class="list-disc list-inside ml-4">
+                            <li><strong>Células Beta:</strong> Insulina (hipoglicemiante).</li>
+                            <li><strong>Células Alfa:</strong> Glucagon (hiperglicemiante).</li>
+                        </ul>
+                        <div class="pathology-box">
+                            <strong>Diabetes Mellitus:</strong>
+                            <p class="text-sm mt-1">Tipo I: Destruição autoimune das células Beta (falta absoluta de insulina).<br>
+                            Tipo II: Resistência periférica à insulina.</p>
+                        </div>
+                    </div>
+                </details>
+            </div>
+        </div>
+
+        <!-- 2. SISTEMA EXCRETOR -->
+        <div id="excretor" class="tab-content">
+            <div class="bg-white rounded-xl shadow-md p-6 mb-6 border-t-4 border-blue-500">
+                <h2 class="text-3xl font-bold text-gray-800 mb-2">Sistema Excretor (Urinário)</h2>
+                <p class="text-gray-600 mb-4">Filtração do sangue, regulação hidroeletrolítica e produção de urina.</p>
+
+                <!-- Anatomia Renal -->
+                <details class="group mb-4">
+                    <summary class="flex justify-between items-center font-medium cursor-pointer list-none bg-gray-100 p-4 rounded-lg hover:bg-gray-200 transition-colors">
+                        <span class="text-lg font-bold text-blue-800">Rins: Anatomia e Topografia</span>
+                        <span class="transition group-open:rotate-180"><i class="fa-solid fa-chevron-down"></i></span>
+                    </summary>
+                    <div class="text-gray-700 mt-4 px-2">
+                        <div class="anatomy-box">
+                            <strong>Topografia:</strong> Retroperitoneais, entre T12 e L3. O rim direito é ligeiramente mais baixo devido ao fígado.
+                        </div>
+                        <ul class="list-disc list-inside mt-2">
+                            <li><strong>Estrutura Macroscópica:</strong> Córtex (externo), Medula (pirâmides renais), Cálices menores e maiores, Pelve Renal.</li>
+                            <li><strong>Hilo Renal:</strong> Entrada da Artéria Renal, saída da Veia Renal e Pelve/Ureter.</li>
+                            <li><strong>Vascularização:</strong> Artérias Renais (ramos diretos da Aorta Abdominal). Atenção à "Pinça Aortomesentérica" (Veia renal esquerda cruza entre a aorta e a mesentérica superior).</li>
+                        </ul>
+                    </div>
+                </details>
+
+                <!-- Ureteres e Bexiga -->
+                <details class="group mb-4">
+                    <summary class="flex justify-between items-center font-medium cursor-pointer list-none bg-gray-100 p-4 rounded-lg hover:bg-gray-200 transition-colors">
+                        <span class="text-lg font-bold text-blue-800">Ureteres, Bexiga e Uretra</span>
+                        <span class="transition group-open:rotate-180"><i class="fa-solid fa-chevron-down"></i></span>
+                    </summary>
+                    <div class="text-gray-700 mt-4 px-2">
+                        <h3 class="font-bold">Ureteres e suas Constrições</h3>
+                        <p class="text-sm text-gray-600 mb-2">Pontos críticos para impactação de cálculos renais (litíase):</p>
+                        <ol class="list-decimal list-inside mb-4">
+                            <li>Junção Ureteropélvica (saída do rim).</li>
+                            <li>Cruzamento sobre os vasos ilíacos (entrada na pelve).</li>
+                            <li>Junção Ureterovesical (entrada na bexiga - intramural).</li>
+                        </ol>
+
+                        <h3 class="font-bold">Bexiga Urinária</h3>
+                        <p>Órgão muscular (músculo detrusor). Possui o <strong>Trígono Vesical</strong> (área triangular lisa entre os óstios dos ureteres e o óstio interno da uretra), sensível à distensão.</p>
+
+                        <div class="anatomy-box">
+                            <strong>Diferença Sexual da Uretra:</strong>
+                            <ul class="mt-1">
+                                <li><strong>Feminina:</strong> Curta (~4cm), maior risco de infecções urinárias (ITU) pela proximidade com ânus/vagina.</li>
+                                <li><strong>Masculina:</strong> Longa (~20cm), dividida em partes: Intramural, Prostática, Membranosa e Esponjosa. Serve aos sistemas urinário e reprodutor.</li>
+                            </ul>
+                        </div>
+
+                        <div class="pathology-box">
+                            <strong>Litíase Urinária (Cálculos):</strong>
+                            Podem se formar nos cálices, pelve ou bexiga. Dor intensa (cólica nefrética) quando obstruem o fluxo, especialmente nas constrições ureterais. Cálculos "coraliformes" ocupam toda a pelve renal.
+                        </div>
+                    </div>
+                </details>
+            </div>
+        </div>
+
+        <!-- 3. SISTEMA REPRODUTOR FEMININO -->
+        <div id="rep-fem" class="tab-content">
+            <div class="bg-white rounded-xl shadow-md p-6 mb-6 border-t-4 border-pink-500">
+                <h2 class="text-3xl font-bold text-gray-800 mb-2">Sistema Reprodutor Feminino</h2>
+                <p class="text-gray-600 mb-4">Anatomia pélvica, ciclo reprodutivo e correlações obstétricas.</p>
+
+                <!-- Genitália Interna -->
+                <details class="group mb-4">
+                    <summary class="flex justify-between items-center font-medium cursor-pointer list-none bg-gray-100 p-4 rounded-lg hover:bg-gray-200 transition-colors">
+                        <span class="text-lg font-bold text-pink-800">Útero e Anexos (Anatomia Interna)</span>
+                        <span class="transition group-open:rotate-180"><i class="fa-solid fa-chevron-down"></i></span>
+                    </summary>
+                    <div class="text-gray-700 mt-4 px-2">
+                        <h3 class="font-bold text-lg">Útero</h3>
+                        <p>Órgão muscular oco. Posição normal: <strong>Anteversoflexão</strong> (dobrado sobre a bexiga). Dividido em Fundo, Corpo, Istmo e Colo (Cérvice).</p>
+                        <ul class="list-disc list-inside mt-2">
+                            <li><strong>Camadas:</strong> Perimétrio (serosa), Miométrio (muscular - contrações), Endométrio (mucosa - descama na menstruação).</li>
+                            <li><strong>Sustentação:</strong> Ligamentos Largos (mesométrio, mesossalpinge, mesovário), Ligamentos Redondos (passam pelo canal inguinal), Ligamentos Uterossacros e Cardinais.</li>
+                        </ul>
+
+                        <h3 class="font-bold text-lg mt-4">Tubas Uterinas</h3>
+                        <p>Divididas em: Intramural, Istmo, <strong>Ampola</strong> (local da fecundação) e Infundíbulo (com fímbrias para captar o óvulo).</p>
+
+                        <h3 class="font-bold text-lg mt-4">Ovários</h3>
+                        <p>Gônadas femininas. Produzem ovócitos e hormônios (estrógeno/progesterona). Suspensos pelo ligamento suspensor do ovário (contém vasos ováricos).</p>
+                    </div>
+                </details>
+
+                <!-- Patologias e Clínica -->
+                <details class="group mb-4">
+                    <summary class="flex justify-between items-center font-medium cursor-pointer list-none bg-gray-100 p-4 rounded-lg hover:bg-gray-200 transition-colors">
+                        <span class="text-lg font-bold text-pink-800">Patologias e Correlações Clínicas</span>
+                        <span class="transition group-open:rotate-180"><i class="fa-solid fa-chevron-down"></i></span>
+                    </summary>
+                    <div class="text-gray-700 mt-4 px-2">
+                        <div class="pathology-box">
+                            <ul class="space-y-3">
+                                <li><strong>Endometriose:</strong> Tecido endometrial fora do útero (ovários, tubas, peritônio). Sintomas: Dismenorreia intensa, dor pélvica crônica, infertilidade.</li>
+                                <li><strong>Gravidez Ectópica:</strong> Implantação do embrião fora do útero, geralmente na Ampola da tuba uterina. Emergência médica.</li>
+                                <li><strong>Prolapso Uterino:</strong> Enfraquecimento do assoalho pélvico, fazendo o útero descer pelo canal vaginal.</li>
+                                <li><strong>Miomas:</strong> Tumores benignos do miométrio.</li>
+                                <li><strong>SOP (Síndrome dos Ovários Policísticos):</strong> Desequilíbrio hormonal, cistos ovarianos, anovulação.</li>
+                            </ul>
+                        </div>
+                        <div class="anatomy-box mt-4">
+                            <strong>Exames e Procedimentos:</strong>
+                            <ul class="list-disc list-inside">
+                                <li><strong>Papanicolau:</strong> Coleta de células da zona de transformação do colo uterino para rastreio de câncer (HPV).</li>
+                                <li><strong>Laqueadura:</strong> Ligadura/corte das tubas para contracepção definitiva.</li>
+                                <li><strong>Histerectomia:</strong> Remoção cirúrgica do útero (pode ser total, subtotal ou radical).</li>
+                            </ul>
+                        </div>
+                    </div>
+                </details>
+
+                <!-- Genitália Externa e Pelve -->
+                <details class="group mb-4">
+                    <summary class="flex justify-between items-center font-medium cursor-pointer list-none bg-gray-100 p-4 rounded-lg hover:bg-gray-200 transition-colors">
+                        <span class="text-lg font-bold text-pink-800">Pelve Óssea e Genitália Externa</span>
+                        <span class="transition group-open:rotate-180"><i class="fa-solid fa-chevron-down"></i></span>
+                    </summary>
+                    <div class="text-gray-700 mt-4 px-2">
+                        <p><strong>Pelve Ginecoide:</strong> Arredondada, ideal para o parto vaginal. Diferente da Androide (formato de coração), Antropoide e Platipeloide.</p>
+                        <p class="mt-2"><strong>Vulva:</strong> Monte do púbis, Lábios maiores e menores, Clitóris (glande e corpos cavernosos), Vestíbulo (óstio da uretra e vagina), Glândulas de Bartholin (lubrificação).</p>
+                        <p class="mt-2"><strong>Períneo:</strong> Região entre a sínfise púbica e o cóccix. Importância na Episiotomia (corte cirúrgico no parto - prática restrita atualmente).</p>
+                    </div>
+                </details>
+            </div>
+        </div>
+
+        <!-- 4. SISTEMA REPRODUTOR MASCULINO -->
+        <div id="rep-masc" class="tab-content">
+            <div class="bg-white rounded-xl shadow-md p-6 mb-6 border-t-4 border-blue-500">
+                <h2 class="text-3xl font-bold text-gray-800 mb-2">Sistema Reprodutor Masculino</h2>
+                <p class="text-gray-600 mb-4">Gônadas, vias espermáticas e pênis. Correlações com urologia.</p>
+
+                <!-- Testículos e Epidídimo -->
+                <details class="group mb-4">
+                    <summary class="flex justify-between items-center font-medium cursor-pointer list-none bg-gray-100 p-4 rounded-lg hover:bg-gray-200 transition-colors">
+                        <span class="text-lg font-bold text-blue-800">Testículos, Escroto e Funículo Espermático</span>
+                        <span class="transition group-open:rotate-180"><i class="fa-solid fa-chevron-down"></i></span>
+                    </summary>
+                    <div class="text-gray-700 mt-4 px-2">
+                        <div class="anatomy-box">
+                            <strong>Testículos:</strong> Gônadas alojadas no escroto (temperatura menor que a corporal para espermatogênese). Produzem testosterona. Envolvidos pela Túnica Vaginal e Túnica Albugínea.
+                        </div>
+                        <p class="mt-2"><strong>Epidídimo:</strong> Cabeça, corpo e cauda. Local de maturação e armazenamento dos espermatozoides.</p>
+                        <p class="mt-2"><strong>Funículo Espermático:</strong> Contém o Ducto Deferente, Artéria Testicular, Plexo Venoso Pampiniforme, Nervos e Músculo Cremaster (regula temperatura elevando o testículo).</p>
+
+                        <div class="pathology-box">
+                            <h4 class="font-bold text-red-800">Patologias Escrotais</h4>
+                            <ul class="list-disc list-inside">
+                                <li><strong>Criptorquidia:</strong> Testículo não desce para o escroto (risco de infertilidade e câncer).</li>
+                                <li><strong>Varicocele:</strong> Dilatação do plexo pampiniforme ("saco de vermes"). Mais comum à esquerda (drenagem em ângulo reto para a veia renal). Causa infertilidade por aquecimento.</li>
+                                <li><strong>Torção Testicular:</strong> Emergência cirúrgica. Rotação do funículo bloqueia suprimento sanguíneo.</li>
+                                <li><strong>Hidrocele:</strong> Acúmulo de líquido na túnica vaginal.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </details>
+
+                <!-- Vias e Glândulas Acessórias -->
+                <details class="group mb-4">
+                    <summary class="flex justify-between items-center font-medium cursor-pointer list-none bg-gray-100 p-4 rounded-lg hover:bg-gray-200 transition-colors">
+                        <span class="text-lg font-bold text-blue-800">Vias Espermáticas e Glândulas Acessórias</span>
+                        <span class="transition group-open:rotate-180"><i class="fa-solid fa-chevron-down"></i></span>
+                    </summary>
+                    <div class="text-gray-700 mt-4 px-2">
+                        <ul class="list-disc list-inside space-y-2">
+                            <li><strong>Ducto Deferente:</strong> Transporta espermatozoides do epidídimo. É seccionado na <strong>Vasectomia</strong>.</li>
+                            <li><strong>Vesículas Seminais:</strong> Produzem líquido alcalino rico em frutose (energia) e coagulantes. Constitui a maior parte do volume do sêmen. Unem-se ao ducto deferente para formar o Ducto Ejaculatório.</li>
+                            <li><strong>Próstata:</strong> Abaixo da bexiga, atravessada pela uretra prostática. Produz fluido que ativa espermatozoides.
+                                <br><span class="text-sm text-red-600 ml-5">Clínica: Toque retal avalia tamanho e consistência (Câncer vs HPB).</span>
+                            </li>
+                            <li><strong>Glândulas Bulbouretrais (Cowper):</strong> Secretam muco lubrificante na uretra antes da ejaculação.</li>
+                        </ul>
+                    </div>
+                </details>
+
+                <!-- Pênis -->
+                <details class="group mb-4">
+                    <summary class="flex justify-between items-center font-medium cursor-pointer list-none bg-gray-100 p-4 rounded-lg hover:bg-gray-200 transition-colors">
+                        <span class="text-lg font-bold text-blue-800">Pênis (Anatomia e Vascularização)</span>
+                        <span class="transition group-open:rotate-180"><i class="fa-solid fa-chevron-down"></i></span>
+                    </summary>
+                    <div class="text-gray-700 mt-4 px-2">
+                        <p>Formado por 3 corpos cilíndricos de tecido erétil:</p>
+                        <ul class="list-disc list-inside mb-2">
+                            <li><strong>2 Corpos Cavernosos:</strong> Dorsais, responsáveis pela ereção.</li>
+                            <li><strong>1 Corpo Esponjoso:</strong> Ventral, contém a uretra e forma a glande.</li>
+                        </ul>
+                        <div class="anatomy-box">
+                            <strong>Vascularização e Ereção:</strong> A ereção é um evento vascular (vasodilatação das artérias profundas/helicinas) mediado pelo sistema parassimpático (S2-S4). A ejaculação é simpática.
+                        </div>
+                        <p class="mt-2"><strong>Fimose:</strong> Dificuldade ou impossibilidade de expor a glande devido ao estreitamento do prepúcio.</p>
+                    </div>
+                </details>
+            </div>
+        </div>
+
+    </main>
+
+    <script>
+        function openTab(tabName) {
+            // Esconder todos os conteúdos
+            var tabs = document.getElementsByClassName("tab-content");
+            for (var i = 0; i < tabs.length; i++) {
+                tabs[i].classList.remove("active");
+            }
+
+            // Remover estilo ativo dos botões
+            var buttons = document.getElementsByClassName("tab-btn");
+            for (var i = 0; i < buttons.length; i++) {
+                buttons[i].classList.remove("ring-2", "ring-offset-2");
+                // Resetar cores base
+                if(buttons[i].id === 'btn-rep-fem') {
+                    buttons[i].classList.remove("bg-pink-700");
+                    buttons[i].classList.add("bg-slate-700");
+                } else {
+                    buttons[i].classList.remove("bg-blue-700");
+                    buttons[i].classList.add("bg-slate-700");
+                }
+            }
+
+            // Mostrar conteúdo selecionado
+            document.getElementById(tabName).classList.add("active");
+
+            // Adicionar estilo ativo ao botão clicado
+            var activeBtn = document.getElementById("btn-" + tabName);
+            activeBtn.classList.remove("bg-slate-700");
+            
+            if(tabName === 'rep-fem') {
+                activeBtn.classList.add("bg-pink-700", "ring-2", "ring-pink-400", "ring-offset-2");
+            } else {
+                activeBtn.classList.add("bg-blue-700", "ring-2", "ring-blue-400", "ring-offset-2");
+            }
+        }
+
+        // Iniciar na primeira aba
+        openTab('endocrino');
+    </script>
+</body>
+</html>
